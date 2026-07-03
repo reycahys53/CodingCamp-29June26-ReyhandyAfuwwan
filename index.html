@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <!-- Theme is applied via data-theme on <html> before first paint (see script.js init) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HEADER — Greeting · Date · Clock · Theme Toggle
+  ═══════════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-left">
+      <h1 id="greeting" aria-live="polite">Good Morning</h1>
+      <p  id="date-display" aria-live="polite">Loading date…</p>
+    </div>
+
+    <div class="header-right">
+      <time id="clock" aria-live="off" aria-label="Current time">00:00:00</time>
+      <button
+        id="theme-toggle"
+        class="btn btn--icon"
+        aria-label="Switch to dark mode"
+        title="Toggle light / dark mode"
+      >🌙</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MAIN CONTENT — Dashboard Grid
+  ═══════════════════════════════════════════════════════════ -->
+  <main>
+    <div class="dashboard-grid">
+
+      <!-- ─── FOCUS TIMER ─── -->
+      <section class="card card--timer" aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="card__title">🍅 Focus Timer</h2>
+
+        <div id="timer-display" class="timer-display" aria-live="polite" aria-atomic="true">25:00</div>
+
+        <p
+          id="timer-complete-msg"
+          class="timer-complete-msg"
+          role="status"
+          aria-live="assertive"
+          hidden
+        >🎉 Session complete!</p>
+
+        <div class="timer-controls">
+          <button id="timer-start" class="btn btn--primary" aria-label="Start focus timer">▶ Start</button>
+          <button id="timer-stop"  class="btn btn--secondary" aria-label="Stop focus timer">⏸ Stop</button>
+          <button id="timer-reset" class="btn btn--ghost"     aria-label="Reset focus timer">↺ Reset</button>
+        </div>
+      </section>
+
+      <!-- ─── TO-DO LIST ─── -->
+      <section class="card card--todo" aria-labelledby="todo-heading">
+        <h2 id="todo-heading" class="card__title">✅ To-Do List</h2>
+
+        <form id="task-form" class="input-row" novalidate>
+          <input
+            id="task-input"
+            type="text"
+            class="input"
+            placeholder="Add a new task…"
+            maxlength="500"
+            autocomplete="off"
+            aria-label="New task text"
+          />
+          <button id="task-add-btn" type="submit" class="btn btn--primary" aria-label="Add task">+ Add</button>
+        </form>
+        <p id="task-validation-msg" class="validation-msg" role="alert" aria-live="polite"></p>
+
+        <ul id="task-list" class="task-list" aria-label="Task list" aria-live="polite"></ul>
+      </section>
+
+      <!-- ─── QUICK LINKS ─── -->
+      <section class="card card--links" aria-labelledby="links-heading">
+        <h2 id="links-heading" class="card__title">🔗 Quick Links</h2>
+
+        <form id="link-form" class="link-form" novalidate>
+          <input
+            id="link-name-input"
+            type="text"
+            class="input"
+            placeholder="Site name (e.g. GitHub)"
+            maxlength="100"
+            autocomplete="off"
+            aria-label="Website name"
+          />
+          <p id="link-name-validation" class="validation-msg" role="alert" aria-live="polite"></p>
+
+          <input
+            id="link-url-input"
+            type="url"
+            class="input"
+            placeholder="https://example.com"
+            maxlength="2048"
+            autocomplete="off"
+            aria-label="Website URL"
+          />
+          <p id="link-url-validation" class="validation-msg" role="alert" aria-live="polite"></p>
+
+          <button id="link-add-btn" type="submit" class="btn btn--primary" aria-label="Save quick link">+ Save Link</button>
+        </form>
+
+        <ul id="links-list" class="links-list" aria-label="Quick links" aria-live="polite"></ul>
+      </section>
+
+    </div><!-- /.dashboard-grid -->
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTER — Custom Name Setting
+  ═══════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <form id="name-form" class="name-form" novalidate>
+      <label for="name-input" class="footer-label">👤 Your name:</label>
+      <input
+        id="name-input"
+        type="text"
+        class="input input--sm"
+        placeholder="Enter your name…"
+        maxlength="50"
+        autocomplete="given-name"
+        aria-label="Custom greeting name"
+      />
+      <button id="name-save-btn" type="submit" class="btn btn--primary btn--sm" aria-label="Save name">Save</button>
+    </form>
+    <p id="name-validation" class="validation-msg" role="alert" aria-live="polite"></p>
+  </footer>
+
+  <!-- Non-blocking toast notification (injected by toastService) -->
+  <div
+    id="tld-toast"
+    class="toast"
+    role="alert"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
